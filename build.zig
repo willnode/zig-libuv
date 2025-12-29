@@ -129,23 +129,6 @@ pub fn build(b: *std.Build) void {
                         "uv/linux.h",
                     );
                 },
-                .aix => {
-                    lib.root_module.addCMacro("_ALL_SOURCE", "");
-                    lib.root_module.addCMacro("_LINUX_SOURCE_COMPAT", "");
-                    lib.root_module.addCMacro("_THREAD_SAFE", "");
-                    lib.root_module.addCMacro("_XOPEN_SOURCE", "500");
-                    lib.root_module.addCMacro("HAVE_SYS_AHAFS_EVPRODS_H", "");
-                    lib.linkSystemLibrary("perfstat");
-                    lib.addCSourceFiles(.{
-                        .root = src_root,
-                        .files = aix_sources,
-                        .flags = cflags,
-                    });
-                    lib.installHeader(
-                        include_root.path(b, "uv/aix.h"),
-                        "uv/aix.h",
-                    );
-                },
                 .haiku => {
                     lib.root_module.addCMacro("_BSD_SOURCE", "");
                     lib.linkSystemLibrary("bsd");
